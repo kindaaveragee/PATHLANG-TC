@@ -1,0 +1,20 @@
+// Test: test_valido_11
+// Característica: Grafo no dirigido en km con aristas bidireccionales y heurística con comparación relacional y abs()
+// Regla gramatical: declGrafo, declArista, busqueda, mostrar
+// Justificación: Comprueba el cálculo bidireccional en grafos simétricos resolviendo la ruta más corta
+// Resultado esperado: Costo Total Acumulado = 10.00 km, Trayectoria: N3 -> N2 -> N1
+
+grafo RedSur {
+    nodo N1 (0, 0);
+    nodo N2 (0, 2);
+    nodo N3 (2, 2);
+    arista N1 <-> N2 : 4 km;
+    arista N2 <-> N3 : 6 km;
+}
+
+heuristica Relacional(actual, meta) {
+    retornar (actual.lat <= meta.lat) * (2 + 3) + abs(actual.lon - meta.lon);
+}
+
+buscar ruta r desde N3 hasta N1 en RedSur usando Relacional;
+mostrar r;

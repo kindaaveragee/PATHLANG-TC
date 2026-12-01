@@ -1,0 +1,23 @@
+// Test: test_valido_15
+// Característica: Dos grafos independientes con nodos homónimos en la misma especificación
+// Regla gramatical: declGrafo, declNodo, busqueda, mostrar
+// Justificación: Demuestra la separación estricta de ámbitos en la tabla de símbolos evitando colisiones entre grafos
+// Resultado esperado: r1 = 10.00 min (RedNorte), r2 = 20.00 min (RedSur)
+
+grafo RedNorte {
+    nodo A (0, 0);
+    nodo B (1, 1);
+    arista A -> B : 10 min;
+}
+grafo RedSur {
+    nodo A (10, 10);
+    nodo B (11, 11);
+    arista A -> B : 20 min;
+}
+heuristica H(a, b) {
+    retornar 0;
+}
+buscar ruta r1 desde A hasta B en RedNorte usando H;
+buscar ruta r2 desde A hasta B en RedSur usando H;
+mostrar r1;
+mostrar r2;

@@ -1,0 +1,17 @@
+// Test: test_error_11_semantico
+// Característica: Error E11: Arista intenta conectar nodos que pertenecen a grafos distintos
+// Regla gramatical: declArista, PertenenciaArista
+// Justificación: Garantiza la consistencia interna prohibiendo aristas inter-grafo
+// Resultado esperado: [E11] Error SEMÁNTICO: El nodo 'B' no pertenece al grafo 'GrafoA' (exit 1)
+
+grafo GrafoA dirigido {
+    nodo N1 (0, 0);
+    nodo N2 (1, 1);
+    arista N1 -> N2 : 5 min;
+}
+
+grafo GrafoB dirigido {
+    nodo N3 (2, 2);
+    // N1 pertenece a GrafoA, no es valido conectarlo dentro de GrafoB
+    arista N1 -> N3 : 10 min;
+}

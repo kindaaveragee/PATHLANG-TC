@@ -1,0 +1,19 @@
+// Test: test_valido_22
+// Característica: Expresión heurística compuesta con comparadores relacionales, sqrt y abs
+// Regla gramatical: declHeuristica, expr, OPREL, llamada
+// Justificación: Verifica la correcta precedencia, conversión bool a float (uitofp) y anidamiento de intrínsecas LLVM fabs y sqrt
+// Resultado esperado: Costo Total Acumulado = 25.00 min, Trayectoria: A -> B -> C
+grafo RedCompuesta {
+    nodo A (0, 0);
+    nodo B (3, 4);
+    nodo C (6, 8);
+    arista A -> B : 10 min;
+    arista B -> C : 15 min;
+}
+
+heuristica Compuesta(a, b) {
+    retornar (a.lat <= b.lat) * sqrt(abs(a.lat - b.lat) * 4) + abs(a.lon - b.lon);
+}
+
+buscar ruta r desde A hasta C en RedCompuesta usando Compuesta;
+mostrar r;

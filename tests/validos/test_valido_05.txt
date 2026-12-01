@@ -1,0 +1,15 @@
+// Test: test_valido_05
+// Característica: Regla con bucles anidados 'para cada nodo' y 'para cada arista' y variable local
+// Regla gramatical: declRegla, paraInstr, asignacion
+// Justificación: Comprueba el anidamiento de bucles sobre nodos y aristas y la declaración de una variable local dentro de la regla
+// Resultado esperado: PROGRAMA VÁLIDO (Fases 1 a 4 OK; Fase 5 informa que no hay búsquedas)
+
+grafo Lima { nodo A (0,0); nodo B (1,1); arista A -> B : 1 min; }
+regla Reinicio { 
+    nodos := 4; // reinicia el contador
+    para cada nodo n de Lima { 
+        para cada arista e de Lima { 
+            e.peso := e.peso * 2; 
+        } 
+    } 
+}

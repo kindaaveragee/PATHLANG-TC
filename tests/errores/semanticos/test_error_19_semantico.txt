@@ -1,0 +1,9 @@
+// Test: test_error_19_semantico
+// Característica: Error E9: Intento de declarar una heurística propia usando el nombre intrínseco reservado 'abs'
+// Regla gramatical: declHeuristica, NombresReservados
+// Justificación: Protege las funciones intrínsecas matemáticas reservadas de sobreescrituras indebidas
+// Resultado esperado: [E9] Error SEMÁNTICO: 'abs' es un nombre reservado intrínseco (exit 1)
+
+heuristica abs(a, b) {
+    retornar a.lat - b.lat;
+}

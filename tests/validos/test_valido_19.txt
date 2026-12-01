@@ -1,0 +1,23 @@
+// Test: test_valido_19
+// Característica: Regla con cruce de medianoche (22:00 a 04:00) a las 23:30
+// Regla gramatical: condicion, ENTRE, siInstr
+// Justificación: Verifica que las consultas nocturnas activen la reponderación de aristas dentro de la franja trans-diaria
+// Resultado esperado: Costo Total Acumulado = 30.00 min, Trayectoria: A -> B
+
+grafo Nocturno {
+    nodo A (0, 0);
+    nodo B (1, 1);
+    arista A -> B : 10 min;
+}
+heuristica H(a, b) {
+    retornar 0;
+}
+regla TurnoNoche {
+    para cada arista e de Nocturno {
+        si hora entre 22:00 y 04:00 entonces {
+            e.peso := e.peso * 3;
+        }
+    }
+}
+buscar ruta r desde A hasta B en Nocturno usando H con TurnoNoche a las 23:30;
+mostrar r;

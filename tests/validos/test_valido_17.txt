@@ -1,0 +1,17 @@
+// Test: test_valido_17
+// Característica: Caso borde: nodo destino no alcanzable en grafo desconectado
+// Regla gramatical: busqueda, mostrar
+// Justificación: Comprueba que el motor de búsqueda detecte formalmente la ausencia de camino sin producir excepciones
+// Resultado esperado: [A* Engine] Sin ruta entre A y C
+
+grafo Desconectado dirigido {
+    nodo A (0, 0);
+    nodo B (1, 1);
+    nodo C (2, 2);
+    arista A -> B : 10 min;
+}
+heuristica H(a, b) {
+    retornar 0;
+}
+buscar ruta r desde A hasta C en Desconectado usando H;
+mostrar r;

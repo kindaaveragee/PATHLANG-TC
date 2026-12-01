@@ -1,0 +1,23 @@
+# Bytecode y caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Archivos intermedios generados por LLVM y binarios compilados
+*.ll
+programa
+*.exe
+*.dll
+*.lib
+*.so
+*.o
+*.dylib
+*.exp
+salida/
+
+# IDEs y sistemas operativos
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+

@@ -1,0 +1,22 @@
+// Test: test_valido_04
+// Característica: Regla con condicionales relacionales anidados y consulta de búsqueda con hora
+// Regla gramatical: declRegla, siInstr, sinoOpt, expr, OPREL, busqueda
+// Justificación: Verifica el anidamiento de sentencias condicionales relacionales en reglas y la sintaxis de búsqueda con hora sin regla
+// Resultado esperado: PROGRAMA VÁLIDO (Fases 1 a 4 OK; Fase 5 activa el JIT y avisa que no hay sentencia mostrar)
+
+grafo Lima { nodo A(0,0); nodo B(1,1); }
+heuristica Manhattan(a,b) { retornar 1; }
+
+regla Anidada { 
+    a := 1;
+    b := 0;
+    c := 2;
+    si (a == 1) entonces { 
+        si (b < c) entonces { 
+            x := 1; 
+        } 
+    } sino { 
+        x := 2; 
+    } 
+}
+buscar ruta r desde A hasta B en Lima usando Manhattan a las 18:00;

@@ -1,0 +1,12 @@
+// Test: test_error_18_semantico
+// Característica: Error E10: Invocación anidada no soportada de heurística dentro de otra heurística
+// Regla gramatical: declHeuristica, llamada
+// Justificación: Previene recursiones o llamadas cruzadas no lineales en el código intermedio LLVM IR
+// Resultado esperado: [E10] Error SEMÁNTICO: La heurística 'H1' no puede invocar a otra heurística 'H2' (exit 1)
+
+heuristica H1(a, b) {
+    retornar abs(a.lat - b.lat);
+}
+heuristica H2(a, b) {
+    retornar H1(a, b);
+}

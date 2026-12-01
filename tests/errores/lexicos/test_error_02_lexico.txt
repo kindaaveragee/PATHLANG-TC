@@ -1,0 +1,9 @@
+// Test: test_error_02_lexico
+// Característica: Carácter '#' no reconocido en expresión aritmética
+// Regla gramatical: Lexer / Operadores
+// Justificación: Comprueba el rechazo léxico de operadores no soportados en asignaciones de reglas
+// Resultado esperado: [Error Léxico] token recognition error at: '#' (exit 1)
+
+regla R {
+    costo := 3 # 4;
+}

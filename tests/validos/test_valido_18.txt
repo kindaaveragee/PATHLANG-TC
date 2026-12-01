@@ -1,0 +1,17 @@
+// Test: test_valido_18
+// Característica: Multigrafo con aristas paralelas dirigidas de diferente peso y tipo
+// Regla gramatical: declArista, busqueda, mostrar
+// Justificación: Valida que A* seleccione siempre la arista óptima (de menor costo) entre múltiples opciones directas
+// Resultado esperado: Costo Total Acumulado = 12.00 min (vía autopista), Trayectoria: A -> B
+
+grafo MultiVias dirigido {
+    nodo A (0, 0);
+    nodo B (1, 1);
+    arista A -> B : 25 min tipo avenida;
+    arista A -> B : 12 min tipo autopista;
+}
+heuristica H(a, b) {
+    retornar 0;
+}
+buscar ruta r desde A hasta B en MultiVias usando H;
+mostrar r;

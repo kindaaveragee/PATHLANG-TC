@@ -1,0 +1,16 @@
+// Test: w03_no_advertencia
+// Característica: Contraparte válida W3: Coordenadas dentro del rango geográfico válido
+// Regla gramatical: declNodo, NUM
+// Justificación: Comprueba que coordenadas válidas no disparen advertencias de rango geográfico
+// Resultado esperado: PROGRAMA VÁLIDO (Sin advertencias W3, exit 0)
+
+grafo G {
+    nodo A (10, 20);
+    nodo B (0, 0);
+    arista A -> B : 10 min;
+}
+heuristica H(a, b) {
+    retornar 0;
+}
+buscar ruta r desde A hasta B en G usando H;
+mostrar r;

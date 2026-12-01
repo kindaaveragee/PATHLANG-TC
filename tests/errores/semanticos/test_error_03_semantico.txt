@@ -1,0 +1,12 @@
+// Test: test_error_03_semantico
+// Característica: Error E4: Formato de hora fuera del rango formal (HH > 23 o MM > 59)
+// Regla gramatical: condicion, ValidacionHora
+// Justificación: Valida que valores horarios imposibles (como 25:00) sean rechazados semánticamente
+// Resultado esperado: [E4] Error SEMÁNTICO: Hora '25:00' inválida (exit 1)
+
+grafo Lima {
+    nodo A (0, 0);
+    nodo B (1, 1);
+}
+heuristica H(a, b) { retornar 1; }
+buscar ruta r desde A hasta B en Lima usando H a las 25:70; // <- error: 25:70 excede los límites horarios

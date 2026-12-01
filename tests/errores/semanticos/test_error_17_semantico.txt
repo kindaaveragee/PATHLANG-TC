@@ -1,0 +1,14 @@
+// Test: test_error_17_semantico
+// Característica: Error E7: Intento de reasignar coordenada inmutable en bucle 'para cada nodo'
+// Regla gramatical: paraInstr, asignacion, InmutabilidadCoordenadas
+// Justificación: Rechaza cualquier mutación de 'n.lat' o 'n.lon' durante la iteración de nodos
+// Resultado esperado: [E7] Error SEMÁNTICO: El atributo 'lat' es inmutable (exit 1)
+
+grafo Lima {
+    nodo A (0, 0);
+}
+regla R {
+    para cada nodo n de Lima {
+        n.lat := 10;
+    }
+}

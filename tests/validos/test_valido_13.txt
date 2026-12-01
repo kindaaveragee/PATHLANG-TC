@@ -1,0 +1,25 @@
+// Test: test_valido_13
+// Característica: Bifurcación condicional alternativa 'sino' en regla de tráfico
+// Regla gramatical: siInstr, sinoOpt, condicion
+// Justificación: Comprueba la ejecución de la rama alternativa cuando la condición principal evalúa a falso
+// Resultado esperado: Costo Total Acumulado = 25.00 min, Trayectoria: A -> B
+
+grafo Lima {
+    nodo A (0, 0);
+    nodo B (1, 1);
+    arista A -> B : 20 min tipo calle;
+}
+heuristica H(a, b) {
+    retornar 0;
+}
+regla ReglaSino {
+    para cada arista e de Lima {
+        si (e.peso < 10) entonces {
+            e.peso := e.peso * 2;
+        } sino {
+            e.peso := e.peso + 5;
+        }
+    }
+}
+buscar ruta r desde A hasta B en Lima usando H con ReglaSino;
+mostrar r;

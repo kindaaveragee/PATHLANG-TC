@@ -1,0 +1,8 @@
+# Dependencias del Compilador PathLang
+# Hitos 2 y 3 — Teoría de Compiladores 2026-2
+
+# Runtime de ANTLR4 para Python
+antlr4-python3-runtime==4.13.1
+
+# Enlace y compilación JIT con LLVM (necesaria para verificación de LLVM IR y MCJIT)
+llvmlite>=0.39.0,<=0.50.0

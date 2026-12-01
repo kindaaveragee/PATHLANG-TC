@@ -1,0 +1,15 @@
+// Test: test_valido_06
+// Característica: Regla de tráfico con variables locales y asignaciones compuestas
+// Regla gramatical: declRegla, asignacion, expr
+// Justificación: Verifica el entorno léxico local de reglas con variables dinámicas auxiliares
+// Resultado esperado: PROGRAMA VÁLIDO; Fase 5 imprime "[A* Engine] Sin ruta entre A y B" (el grafo no tiene aristas)
+
+grafo Lima { nodo A(0,0); nodo B(1,1); }
+heuristica Euclideana(a,b) { retornar 1; }
+regla trafico {
+    f_score := 10;
+    limite := 5;
+    es_meta := (f_score <= limite) != 1;
+}
+buscar ruta r desde A hasta B en Lima usando Euclideana con trafico a las 08:30; 
+mostrar r;

@@ -1,0 +1,11 @@
+// Test: test_error_04_semantico
+// Característica: Error E5: Nodo en búsqueda pertenece a un grafo diferente al consultado
+// Regla gramatical: busqueda, PertenenciaGrafo
+// Justificación: Verifica el aislamiento de entidades evitando consultar rutas entre grafos desconectados
+// Resultado esperado: [E5] Error SEMÁNTICO: El nodo 'B' no pertenece al grafo 'Lima' (exit 1)
+
+grafo Lima { nodo A (0, 0); }
+grafo Cusco { nodo B (1, 1); }
+heuristica H(a, b) { retornar 1; }
+
+buscar ruta r desde A hasta B en Lima usando H; // <- error: el nodo B pertenece a Cusco

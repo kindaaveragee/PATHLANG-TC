@@ -1,0 +1,17 @@
+// Test: test_error_08_semantico
+// Característica: Error E8: Acceso a atributo inexistente en entidad de arista (e.velocidad)
+// Regla gramatical: acceso, ValidacionAtributos
+// Justificación: Valida el acceso estricto únicamente a atributos válidos soportados (peso, tipo)
+// Resultado esperado: [E8] Error SEMÁNTICO: 'arista' no tiene el atributo 'velocidad' (exit 1)
+
+grafo Red dirigido {
+    nodo A (0, 0);
+    nodo B (1, 1);
+    arista A -> B : 5 min;
+}
+
+regla AjusteVelocidad {
+    para cada arista e de Red {
+        e.velocidad := 80; // <- error: arista no posee atributo 'velocidad'
+    }
+}

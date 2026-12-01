@@ -1,0 +1,23 @@
+// Test: w02_no_advertencia
+// Característica: Contraparte válida W2: Comparación de tipo de vía existente en el grafo
+// Regla gramatical: siInstr, expr, OPREL, tipoOpt
+// Justificación: Verifica ausencia de advertencias cuando el tipo de vía comparado sí fue declarado en el grafo
+// Resultado esperado: PROGRAMA VÁLIDO (Sin advertencias W2, exit 0)
+
+grafo G {
+    nodo A (0, 0);
+    nodo B (1, 1);
+    arista A -> B : 10 min tipo autopista;
+}
+heuristica H(a, b) {
+    retornar abs(a.lat - b.lat) + abs(a.lon - b.lon);
+}
+regla ReglaTipo {
+    para cada arista e de G {
+        si (e.tipo == autopista) entonces {
+            e.peso := e.peso * 2;
+        }
+    }
+}
+buscar ruta r desde A hasta B en G usando H con ReglaTipo;
+mostrar r;

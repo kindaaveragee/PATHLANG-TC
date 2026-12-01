@@ -1,0 +1,27 @@
+// Test: test_valido_24
+// Característica: Evaluación de regla horaria en los límites exactos de la ventana temporal
+// Regla gramatical: declRegla, siInstr, condicion, busqueda
+// Justificación: Determina y certifica que los bordes inferior y superior de 'hora entre T1 y T2' son formalmente inclusivos (t1 <= t <= t2)
+// Resultado esperado: r1 (17:00) = 20.00 min [Regla aplicada], r2 (19:00) = 20.00 min [Regla aplicada]
+grafo RedHoraria {
+    nodo A (0, 0);
+    nodo B (1, 1);
+    arista A -> B : 10 min;
+}
+
+heuristica H(a, b) {
+    retornar 0;
+}
+
+regla ReglaBorde {
+    para cada arista e de RedHoraria {
+        si hora entre 17:00 y 19:00 entonces {
+            e.peso := e.peso * 2;
+        }
+    }
+}
+
+buscar ruta r1 desde A hasta B en RedHoraria usando H con ReglaBorde a las 17:00;
+buscar ruta r2 desde A hasta B en RedHoraria usando H con ReglaBorde a las 19:00;
+mostrar r1;
+mostrar r2;

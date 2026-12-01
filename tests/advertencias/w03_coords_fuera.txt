@@ -1,0 +1,16 @@
+// Test: w03_coords_fuera
+// Característica: Advertencia W3: Coordenadas geográficas fuera del rango formal terrestre
+// Regla gramatical: declNodo, NUM
+// Justificación: Advierte cuando un nodo se declara con latitud fuera de [-90,90] o longitud fuera de [-180,180]
+// Resultado esperado: [ADVERTENCIA] Coordenadas fuera de rango geográfico en el nodo 'A' (200, 400)
+
+grafo G {
+    nodo A (200, 400);
+    nodo B (0, 0);
+    arista A -> B : 10 min;
+}
+heuristica H(a, b) {
+    retornar 0;
+}
+buscar ruta r desde A hasta B en G usando H;
+mostrar r;

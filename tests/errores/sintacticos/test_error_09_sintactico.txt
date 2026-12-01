@@ -1,0 +1,7 @@
+// Test: test_error_09_sintactico
+// Característica: Uso de operador de igualdad matemática '=' en lugar de asignación ':='
+// Regla gramatical: asignacion, ASIGNA
+// Justificación: Valida que la gramática restrinja las asignaciones imperativas al operador formal ':='
+// Resultado esperado: [Error Sintáctico] missing ':=' at '5' (exit 1)
+
+regla R { x = 5; }

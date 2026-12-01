@@ -1,0 +1,13 @@
+// Test: test_error_12_semantico
+// Característica: Error E12: Inconsistencia de unidades métricas ('km' vs 'min') dentro del mismo grafo
+// Regla gramatical: declArista, CoherenciaUnidades
+// Justificación: Asegura la coherencia dimensional prohibiendo mezclar tiempo y distancia en una red
+// Resultado esperado: [E12] Error SEMÁNTICO: Inconsistencia de unidades en grafo 'Lima': mezcla 'min' y 'km' (exit 1)
+
+grafo Lima dirigido {
+    nodo A (0, 0);
+    nodo B (1, 1);
+    nodo C (2, 2);
+    arista A -> B : 10 min;
+    arista B -> C : 5 km; // <- error: arista en km en un grafo que ya usa min
+}

@@ -1,0 +1,8 @@
+// Test: test_error_12_sintactico
+// Característica: Bloque de regla de tráfico sin llave de cierre '}'
+// Regla gramatical: declRegla, LLAVE_C
+// Justificación: Comprueba el control de estructura en bloques de reglas de tráfico
+// Resultado esperado: [Error Sintáctico] missing '}' at '<EOF>' (exit 1)
+
+regla R {
+    x := 1;

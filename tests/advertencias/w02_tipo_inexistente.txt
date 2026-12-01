@@ -1,0 +1,23 @@
+// Test: w02_tipo_inexistente
+// Característica: Advertencia W2: Comparación de tipo de vía con un identificador inexistente en el grafo
+// Regla gramatical: siInstr, expr, OPREL, tipoOpt
+// Justificación: Advierte que la comparación 'e.tipo == autopista' será siempre falsa pues el tipo no existe en el grafo
+// Resultado esperado: [ADVERTENCIA] El tipo 'autopista' no existe en el grafo 'G'; la condición será siempre falsa.
+
+grafo G {
+    nodo A (0, 0);
+    nodo B (1, 1);
+    arista A -> B : 10 min tipo avenida;
+}
+heuristica H(a, b) {
+    retornar abs(a.lat - b.lat) + abs(a.lon - b.lon);
+}
+regla ReglaTipo {
+    para cada arista e de G {
+        si (e.tipo == autopista) entonces {
+            e.peso := e.peso * 2;
+        }
+    }
+}
+buscar ruta r desde A hasta B en G usando H con ReglaTipo;
+mostrar r;

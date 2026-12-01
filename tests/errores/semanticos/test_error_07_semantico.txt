@@ -1,0 +1,10 @@
+// Test: test_error_07_semantico
+// Característica: Error E2: Redeclaración de símbolo con el mismo nombre y tipo en el mismo ámbito
+// Regla gramatical: declNodo, ControlRedeclaracion
+// Justificación: Impide duplicidad de nodos con el mismo identificador dentro de una misma red
+// Resultado esperado: [E2] Error SEMÁNTICO: El símbolo 'A' ya fue declarado en este ámbito (exit 1)
+
+grafo Lima dirigido {
+    nodo A (0, 0);
+    nodo A (1, 1); // <- error: 'A' ya fue declarado en la línea 3
+}

@@ -1,0 +1,23 @@
+// Test: test_valido_07
+// Característica: Integración completa de las 5 fases: grafo, heurística, regla y búsqueda A*
+// Regla gramatical: programa, declGrafo, declHeuristica, declRegla, busqueda, mostrar
+// Justificación: Certifica la interoperabilidad total entre front-end, backend LLVM JIT nativo y motor A*
+// Resultado esperado: Costo Total Acumulado = 30.00 min, Trayectoria: A -> B
+
+grafo Lima dirigido {
+    nodo A (-12.043, -77.028);
+    nodo B (-12.046, -77.030);
+    arista A -> B : 15 min tipo avenida;
+}
+heuristica Manhattan(actual, meta) { 
+    retornar abs(actual.lat - meta.lat); 
+}
+regla HoraPunta {
+    para cada arista e de Lima {
+        si hora entre 17:00 y 19:00 entonces { 
+            e.peso := e.peso * 2; 
+        }
+    }
+}
+buscar ruta r desde A hasta B en Lima usando Manhattan con HoraPunta a las 18:00;
+mostrar r;

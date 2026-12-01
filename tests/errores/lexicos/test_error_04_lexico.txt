@@ -1,0 +1,9 @@
+// Test: test_error_04_lexico
+// Característica: Carácter de exclamación '!' aislado (solo permitido como parte de '!=')
+// Regla gramatical: Lexer / Operadores relacionales
+// Justificación: Valida que operadores lógicos como '!' no se confundan con el operador relacional de desigualdad
+// Resultado esperado: [Error Léxico] token recognition error at: '!' (exit 1)
+
+regla R {
+    e.peso := a ! b;
+}

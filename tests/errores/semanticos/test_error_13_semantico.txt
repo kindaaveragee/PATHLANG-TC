@@ -1,0 +1,17 @@
+// Test: test_error_13_semantico
+// Característica: Error E1: Uso de variable auxiliar no declarada dentro de una regla de tráfico
+// Regla gramatical: asignacion, ResolucionVariables
+// Justificación: Comprueba que el uso de variables en expresiones exija su declaración/inicialización previa
+// Resultado esperado: [E1] Error SEMÁNTICO: La variable 'no_existe' no está declarada (exit 1)
+
+grafo Lima dirigido {
+    nodo A (0, 0);
+    nodo B (1, 1);
+    arista A -> B : 10 min;
+}
+
+regla Trafico {
+    para cada arista e de Lima {
+        e.peso := e.peso * fantasma; // <- error: 'fantasma' no ha sido declarada
+    }
+}

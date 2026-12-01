@@ -1,0 +1,12 @@
+// Test: test_error_14_semantico
+// Característica: Error E13: Invocación de función matemática con aridad incorrecta de argumentos
+// Regla gramatical: llamada, ControlAridad
+// Justificación: Valida que llamadas a funciones intrínsecas o heurísticas respeten el número de parámetros
+// Resultado esperado: [E13] Error SEMÁNTICO: La función 'abs' espera 1 argumento(s) pero se pasaron 2 (exit 1)
+
+heuristica H1(a, b) {
+    retornar abs(a.lat - b.lat);
+}
+heuristica H2(a, b) {
+    retornar H1(a.lat);
+}

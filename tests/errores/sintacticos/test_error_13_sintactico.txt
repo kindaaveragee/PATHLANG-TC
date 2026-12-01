@@ -1,0 +1,9 @@
+// Test: test_error_13_sintactico
+// Característica: Operación relacional mal formada en asignación
+// Regla gramatical: asignacion, expr
+// Justificación: Verifica la detección de operadores relacionales mal encadenados
+// Resultado esperado: [Error Sintáctico] mismatched input ';' (exit 1)
+
+regla R {
+    x := 5 + ;
+}

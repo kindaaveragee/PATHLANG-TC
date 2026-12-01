@@ -1,0 +1,9 @@
+// Test: test_error_11_sintactico
+// Característica: Paréntesis sin cerrar en expresión matemática de heurística
+// Regla gramatical: factor, PAR_C
+// Justificación: Verifica el balanceo estricto de paréntesis en expresiones complejas
+// Resultado esperado: [Error Sintáctico] missing ')' at ';' (exit 1)
+
+heuristica H(a, b) {
+    retornar abs(a.lat - b.lat;
+}

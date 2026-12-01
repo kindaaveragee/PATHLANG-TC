@@ -1,0 +1,21 @@
+// Test: test_valido_14
+// Característica: Bucle 'para cada nodo' exclusivo en regla de tráfico
+// Regla gramatical: paraInstr, declRegla
+// Justificación: Verifica la iteración formal sobre el conjunto de nodos del grafo en el intérprete de reglas
+// Resultado esperado: Costo Total Acumulado = 15.00 min, Trayectoria: A -> B (con advertencia R2: la regla no modificó aristas)
+
+grafo RedNodos {
+    nodo A (0, 0);
+    nodo B (2, 2);
+    arista A -> B : 15 min;
+}
+heuristica H(a, b) {
+    retornar abs(a.lat - b.lat);
+}
+regla ReglaNodos {
+    para cada nodo n de RedNodos {
+        factor := 1;
+    }
+}
+buscar ruta r desde A hasta B en RedNodos usando H con ReglaNodos;
+mostrar r;

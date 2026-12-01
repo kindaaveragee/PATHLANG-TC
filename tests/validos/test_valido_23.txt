@@ -1,0 +1,29 @@
+// Test: test_valido_23
+// Característica: Regla de tráfico con bifurcación 'sino' y filtrado por tipo de vía
+// Regla gramatical: declRegla, siInstr, sinoOpt, condicion, expr
+// Justificación: Comprueba la ejecución exhaustiva de ambas ramas (si y sino) mutando diferentes aristas según su tipo de vía
+// Resultado esperado: Costo Total Acumulado = 22.00 min, Trayectoria: A -> B -> C
+grafo ViasMixtas dirigido {
+    nodo A (0, 0);
+    nodo B (1, 1);
+    nodo C (2, 2);
+    arista A -> B : 10 min tipo autopista;
+    arista B -> C : 20 min tipo calle;
+}
+
+heuristica H(a, b) {
+    retornar 0;
+}
+
+regla AjusteVias {
+    para cada arista e de ViasMixtas {
+        si (e.tipo == autopista) entonces {
+            e.peso := e.peso + 2;
+        } sino {
+            e.peso := e.peso - 10;
+        }
+    }
+}
+
+buscar ruta r desde A hasta C en ViasMixtas usando H con AjusteVias;
+mostrar r;

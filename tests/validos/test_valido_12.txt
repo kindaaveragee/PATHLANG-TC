@@ -1,0 +1,33 @@
+// Test: test_valido_12
+// Característica: Red dirigida en kilómetros con bucle 'para cada nodo', e.tipo == carretera y heurística ponderada
+// Regla gramatical: UNIDAD, paraInstr, busqueda, mostrar
+// Justificación: Verifica la consistencia métrica en km y el recorrido de nodos en reglas de tráfico
+// Resultado esperado: Costo Total Acumulado = 12.00 km, Trayectoria: P1 -> P2 -> P3 (la regla sube la carretera de 15 a 22.5 km y no se elige)
+
+grafo Corredor dirigido {
+    nodo P1 (0, 0);
+    nodo P2 (3, 4);
+    nodo P3 (6, 8);
+    arista P1 -> P2 : 6 km tipo autopista;
+    arista P2 -> P3 : 6 km tipo autopista;
+    arista P1 -> P3 : 15 km tipo carretera;
+}
+
+heuristica Ponderada(actual, meta) {
+    retornar (abs(actual.lat - meta.lat) + abs(actual.lon - meta.lon)) * 0.5;
+}
+
+regla PeajeNodos {
+    factor := 1.5;
+    para cada nodo n de Corredor {
+        visitado := 1;
+    }
+    para cada arista e de Corredor {
+        si (e.tipo == carretera) entonces {
+            e.peso := e.peso * factor;
+        }
+    }
+}
+
+buscar ruta r desde P1 hasta P3 en Corredor usando Ponderada con PeajeNodos;
+mostrar r;

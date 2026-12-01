@@ -1,0 +1,14 @@
+// Test: test_valido_02
+// Característica: Aristas bidireccionales (<->), pesos decimales y tipos de vía
+// Regla gramatical: declArista, tipoOpt
+// Justificación: Verifica aristas simétricas bidireccionales con tipo de vía avenida y pesos decimales
+// Resultado esperado: PROGRAMA VÁLIDO (Fases 1 a 4 OK; Fase 5 informa que no hay búsquedas)
+
+grafo G {
+    nodo A (0,0);
+    nodo C (1,1);
+    arista A <-> C : 2.5 km tipo avenida;
+}
+heuristica Manhattan(actual, meta) { 
+    retornar abs(actual.lat - meta.lat); 
+}

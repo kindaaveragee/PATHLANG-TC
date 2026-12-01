@@ -1,0 +1,7 @@
+// Test: test_error_03_sintactico
+// Característica: Arista declarada sin unidad métrica de peso obligatoria
+// Regla gramatical: UNIDAD
+// Justificación: Verifica que el parser exija 'min' o 'km' tras la especificación del peso numérico
+// Resultado esperado: [Error Sintáctico] mismatched input ';' expecting UNIDAD (exit 1)
+
+grafo Lima { arista A -> B : 15; }

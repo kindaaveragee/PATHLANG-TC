@@ -1,0 +1,35 @@
+// Test: test_valido_10
+// Característica: Cruce de medianoche (23:00 a 05:00) y filtro relacional por tipo de vía (e.tipo == avenida)
+// Regla gramatical: condicion, ENTRE, siInstr, expr, OPREL
+// Justificación: Valida la lógica modular de ventanas horarias nocturnas y el desvío óptimo hacia vías alternas
+// Resultado esperado: Costo Total Acumulado = 10.00 min, Trayectoria: Centro -> Norte -> Meta
+
+grafo Ciudad dirigido {
+    nodo Centro (0, 0);
+    nodo Norte (0, 3);
+    nodo Este (1, 1);
+    nodo Meta (0, 4);
+
+    arista Centro -> Meta : 20 min tipo avenida;
+    arista Centro -> Norte : 5 min tipo calle;
+    arista Norte -> Meta : 5 min tipo calle;
+    arista Centro -> Este : 8 min tipo autopista;
+    arista Este -> Meta : 8 min tipo autopista;
+}
+
+heuristica Euclidiana(a, b) {
+    retornar sqrt((a.lat - b.lat) * (a.lat - b.lat) + (a.lon - b.lon) * (a.lon - b.lon));
+}
+
+regla RestriccionNocturna {
+    para cada arista e de Ciudad {
+        si hora entre 23:00 y 05:00 entonces {
+            si (e.tipo == avenida) entonces {
+                e.peso := e.peso * 3;
+            }
+        }
+    }
+}
+
+buscar ruta r desde Centro hasta Meta en Ciudad usando Euclidiana con RestriccionNocturna a las 02:00;
+mostrar r;

@@ -1,0 +1,16 @@
+// Test: test_error_09_semantico
+// Característica: Error E9: Colisión de nombre con diferente categoría en el mismo ámbito
+// Regla gramatical: declRegla, ControlColisiones
+// Justificación: Evita que una regla reutilice el identificador previamente asignado a un grafo
+// Resultado esperado: [E9] Error SEMÁNTICO: 'Transito' ya fue declarado con diferente tipo (exit 1)
+
+grafo Transito dirigido {
+    nodo A (0, 0);
+    nodo B (1, 1);
+    arista A -> B : 5 min;
+}
+
+// 'Transito' ya fue declarado como grafo en el ambito global
+heuristica Transito(p1, p2) {
+    retornar 5;
+}

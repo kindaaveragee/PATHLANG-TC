@@ -1,0 +1,11 @@
+// Test: test_valido_01
+// Característica: Grafo no dirigido con coordenadas negativas y aristas en km
+// Regla gramatical: declGrafo, declNodo, declArista
+// Justificación: Valida el parseo y almacenamiento de coordenadas hemisféricas reales y aristas métricas espaciales
+// Resultado esperado: PROGRAMA VÁLIDO (Fases 1 a 4 OK; Fase 5 informa que no hay búsquedas)
+
+grafo Cusco { 
+    nodo A (-12.043, -77.028); 
+    nodo B (1, 1); 
+    arista A -> B : 3 km; 
+}

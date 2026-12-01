@@ -1,0 +1,9 @@
+// Test: test_error_01_lexico
+// Característica: Carácter '@' no perteneciente al alfabeto de PathLang
+// Regla gramatical: Lexer / Caracteres válidos
+// Justificación: Verifica que el analizador léxico rechace símbolos arbitrarios no definidos en la gramática
+// Resultado esperado: [Error Léxico] token recognition error at: '@' (exit 1)
+
+grafo G {
+    nodo A (0, 0) @;
+}

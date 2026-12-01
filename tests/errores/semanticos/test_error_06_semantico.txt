@@ -1,0 +1,13 @@
+// Test: test_error_06_semantico
+// Característica: Error E7: Intento de modificar coordenadas geográficas inmutables (lat, lon)
+// Regla gramatical: asignacion, InmutabilidadCoordenadas
+// Justificación: Protege la integridad espacial de la topología prohibiendo alterar latitud/longitud en reglas
+// Resultado esperado: [E7] Error SEMÁNTICO: El atributo 'lat' es inmutable (exit 1)
+
+grafo Lima { nodo A (0, 0); }
+
+regla Modificar {
+    para cada nodo n de Lima {
+        n.lat := 10; // <- error: intento de modificar la latitud
+    }
+}

@@ -1,0 +1,17 @@
+// Test: test_valido_21
+// Característica: Operador de división en expresión de heurística
+// Regla gramatical: declHeuristica, expr, termino
+// Justificación: Valida la emisión formal de la instrucción fdiv en LLVM IR y su evaluación en MCJIT sin división por cero
+// Resultado esperado: Costo Total Acumulado = 10.00 min, Trayectoria: A -> B
+grafo RedDivision {
+    nodo A (0, 0);
+    nodo B (10, 0);
+    arista A -> B : 10 min;
+}
+
+heuristica ConDivision(actual, meta) {
+    retornar abs(actual.lat - meta.lat) / 2 + abs(actual.lon - meta.lon);
+}
+
+buscar ruta r desde A hasta B en RedDivision usando ConDivision;
+mostrar r;

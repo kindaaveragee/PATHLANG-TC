@@ -1,0 +1,26 @@
+// Test: w01_regla_otro_grafo
+// Característica: Advertencia W1: Regla de tráfico aplicada a un grafo diferente al de la búsqueda
+// Regla gramatical: busqueda, declRegla
+// Justificación: Advierte que la regla itera sobre un grafo distinto y por tanto no tendrá efecto en la consulta
+// Resultado esperado: [ADVERTENCIA] La regla 'ReglaG2' itera sobre 'G2' pero la búsqueda 'r' usa el grafo 'G1'
+
+grafo G1 {
+    nodo A (0, 0);
+    nodo B (1, 1);
+    arista A -> B : 10 min;
+}
+grafo G2 {
+    nodo C (2, 2);
+    nodo D (3, 3);
+    arista C -> D : 5 min;
+}
+heuristica H(a, b) {
+    retornar abs(a.lat - b.lat) + abs(a.lon - b.lon);
+}
+regla ReglaG2 {
+    para cada arista e de G2 {
+        e.peso := e.peso * 2;
+    }
+}
+buscar ruta r desde A hasta B en G1 usando H con ReglaG2;
+mostrar r;

@@ -1,0 +1,10 @@
+// Test: test_error_05_lexico
+// Característica: Símbolo de divisa '$' no reconocido en el alfabeto
+// Regla gramatical: Lexer / Caracteres válidos
+// Justificación: Verifica que prefijos no numéricos en especificaciones de peso sean rechazados de inmediato
+// Resultado esperado: [Error Léxico] token recognition error at: '$' (exit 1)
+
+grafo Lima {
+    nodo A (0, 0);
+    arista A -> A : $5 min;
+}

@@ -1,0 +1,9 @@
+// Test: test_error_14_sintactico
+// Característica: Hora con formato inválido de un solo dígito de hora (no coincide con HH:MM)
+// Regla gramatical: HORA
+// Justificación: Verifica la exigencia del token formal HORA con dos dígitos por componente
+// Resultado esperado: [Error Sintáctico] mismatched input expecting HORA (exit 1)
+
+grafo Lima { nodo A (0, 0); nodo B (1, 1); arista A -> B : 5 min; }
+heuristica H(a, b) { retornar 0; }
+buscar ruta r desde A hasta B en Lima usando H a las 8:30;

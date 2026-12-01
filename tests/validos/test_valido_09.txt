@@ -1,0 +1,27 @@
+// Test: test_valido_09
+// Característica: Control selectivo de salida con 'mostrar' y aislamiento de pesos entre búsquedas
+// Regla gramatical: busqueda, mostrar
+// Justificación: Demuestra que solo se imprimen rutas con 'mostrar' y que reset_pesos evita contaminación cruzada
+// Resultado esperado: Imprime únicamente r1 (30.00 min), omite r2
+
+grafo Lima dirigido {
+    nodo A (-12.043, -77.028);
+    nodo B (-12.046, -77.030);
+    arista A -> B : 15 min tipo avenida;
+}
+
+heuristica Manhattan(actual, meta) {
+    retornar abs(actual.lat - meta.lat) + abs(actual.lon - meta.lon);
+}
+
+regla HoraPunta {
+    para cada arista e de Lima {
+        si hora entre 17:00 y 19:00 entonces {
+            e.peso := e.peso * 2;
+        }
+    }
+}
+
+buscar ruta r1 desde A hasta B en Lima usando Manhattan con HoraPunta a las 18:00;
+buscar ruta r2 desde A hasta B en Lima usando Manhattan a las 10:00;
+mostrar r1;

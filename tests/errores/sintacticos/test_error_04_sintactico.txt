@@ -1,0 +1,7 @@
+// Test: test_error_04_sintactico
+// Característica: Omisión de la palabra clave 'retornar' en función heurística
+// Regla gramatical: declHeuristica, RETORNAR
+// Justificación: Garantiza que toda heurística contenga explícitamente la sentencia de retorno de valor
+// Resultado esperado: [Error Sintáctico] missing 'retornar' at '0' (exit 1)
+
+heuristica H(a, b) { 0; }

@@ -1,0 +1,13 @@
+// Test: test_valido_03
+// Característica: Regla de tráfico con filtro horario 'si hora entre' y rama alternativa 'sino'
+// Regla gramatical: declRegla, siInstr, sinoOpt, condicion, ENTRE
+// Justificación: Valida el análisis sintáctico y semántico de reglas temporales con condición de intervalo y bifurcación alternativa
+// Resultado esperado: PROGRAMA VÁLIDO (Fases 1 a 4 OK; Fase 5 informa que no hay búsquedas)
+
+regla Tarde { 
+    si hora entre 17:00 y 19:00 entonces { 
+        factor := 2; 
+    } sino { 
+        factor := 1; 
+    } 
+}

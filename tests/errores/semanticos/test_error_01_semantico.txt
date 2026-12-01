@@ -1,0 +1,10 @@
+// Test: test_error_01_semantico
+// Característica: Error E1: Referencia a identificador no declarado en arista
+// Regla gramatical: declArista, ResolucionAmbito
+// Justificación: Verifica que conectar un nodo no registrado en el grafo sea capturado en Fase 3
+// Resultado esperado: [E1] Error SEMÁNTICO: El nodo 'Z' no está declarado en el grafo 'Lima' (exit 1)
+
+grafo Lima dirigido {
+    nodo A (0, 0);
+    arista A -> Z : 4 min; // <- error: el nodo Z no fue declarado
+}

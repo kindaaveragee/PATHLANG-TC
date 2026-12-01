@@ -1,0 +1,9 @@
+// Test: test_error_16_semantico
+// Característica: Error E8: Uso de parámetro de nodo en heurística sin acceder a '.lat' o '.lon'
+// Regla gramatical: declHeuristica, acceso
+// Justificación: Exige que los nodos espaciales en heurísticas sean desreferenciados mediante sus coordenadas
+// Resultado esperado: [E8] Error SEMÁNTICO: Parámetro 'actual' debe accederse como 'actual.lat' o 'actual.lon' (exit 1)
+
+heuristica H(actual, meta) {
+    retornar actual + meta;
+}

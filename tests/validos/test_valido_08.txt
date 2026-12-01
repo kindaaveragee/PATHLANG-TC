@@ -1,0 +1,25 @@
+// Test: test_valido_08
+// Característica: Expresiones heurísticas con operador unario negativo (- expr)
+// Regla gramatical: MENOS, factor, termino, suma
+// Justificación: Verifica que el operador unario negativo no cause ambigüedad en el parser y emita fsub en LLVM IR
+// Resultado esperado: Costo Total Acumulado = 10.00 min, Trayectoria: Origen -> Destino
+
+grafo Red dirigido {
+    nodo Origen (0, 0);
+    nodo Destino (1, 1);
+    arista Origen -> Destino : 10 min;
+}
+
+heuristica Negativa(actual, meta) {
+    retornar abs(actual.lat - meta.lat) * -1 + 10;
+}
+
+regla Inversion {
+    factor := -2 * -1;
+    para cada arista e de Red {
+        e.peso := e.peso * -(-1);
+    }
+}
+
+buscar ruta r desde Origen hasta Destino en Red usando Negativa;
+mostrar r;

@@ -1,0 +1,21 @@
+// Test: w01_no_advertencia
+// Característica: Contraparte válida W1: Regla aplicada al mismo grafo de la búsqueda
+// Regla gramatical: busqueda, declRegla
+// Justificación: Verifica que no se emitan advertencias cuando la regla y la búsqueda coinciden en grafo
+// Resultado esperado: PROGRAMA VÁLIDO (Sin advertencias W1, exit 0)
+
+grafo G1 {
+    nodo A (0, 0);
+    nodo B (1, 1);
+    arista A -> B : 10 min;
+}
+heuristica H(a, b) {
+    retornar abs(a.lat - b.lat) + abs(a.lon - b.lon);
+}
+regla ReglaG1 {
+    para cada arista e de G1 {
+        e.peso := e.peso * 2;
+    }
+}
+buscar ruta r desde A hasta B en G1 usando H con ReglaG1;
+mostrar r;

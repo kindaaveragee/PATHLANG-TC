@@ -1,0 +1,7 @@
+// Test: test_error_01_sintactico
+// Característica: Omisión de punto y coma ';' al final de declaración de nodo
+// Regla gramatical: declNodo, PUNTOYCOMA
+// Justificación: Verifica la obligatoriedad del delimitador de instrucción en declaraciones topológicas
+// Resultado esperado: [Error Sintáctico] missing ';' at '}' (exit 1)
+
+grafo Lima { nodo A (0, 0) }

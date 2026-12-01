@@ -1,0 +1,7 @@
+// Test: test_error_06_sintactico
+// Característica: Expresión aritmética incompleta con operador sin operando derecho ('3 + ;')
+// Regla gramatical: expr, suma, termino
+// Justificación: Comprueba el rechazo sintáctico de expresiones con operandos faltantes
+// Resultado esperado: [Error Sintáctico] mismatched input ';' expecting {NUM, '(', ID} (exit 1)
+
+regla R { x := 3 + ; }

@@ -1,0 +1,11 @@
+// Test: test_error_05_semantico
+// Característica: Error E6: Invocación de una función heurística no declarada previamente
+// Regla gramatical: busqueda, ResolucionHeuristica
+// Justificación: Garantiza que A* no invoque punteros a funciones inexistentes en LLVM
+// Resultado esperado: [E6] Error SEMÁNTICO: No existe la heurística 'Inexistente' (exit 1)
+
+grafo Lima {
+    nodo A (0, 0);
+    nodo B (1, 1);
+}
+buscar ruta r desde A hasta B en Lima usando NoExiste; // <- error: la heurística no ha sido declarada

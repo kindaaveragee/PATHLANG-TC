@@ -1,0 +1,7 @@
+// Test: test_error_03_lexico
+// Característica: Literal de cadena con comillas dobles '"ruta"' no soportado en PathLang
+// Regla gramatical: Lexer / Tokens léxicos
+// Justificación: Garantiza que el lexer no reconozca strings pues los identificadores son atómicos sin comillas
+// Resultado esperado: [Error Léxico] token recognition error at: '"' (exit 1)
+
+mostrar "ruta";

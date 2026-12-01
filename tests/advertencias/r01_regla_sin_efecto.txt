@@ -1,0 +1,23 @@
+// Test: r01_regla_sin_efecto
+// Característica: Advertencia R2: Regla de tráfico invocada que no modificó ninguna arista en runtime
+// Regla gramatical: busqueda, declRegla
+// Justificación: Informa que la regla invocada en la consulta no tuvo impacto sobre los pesos de la red activa
+// Resultado esperado: ⚠ ADVERTENCIA: La regla 'SinEfecto' no modificó ninguna arista en la búsqueda 'r'
+
+grafo G {
+    nodo A (0, 0);
+    nodo B (1, 1);
+    arista A -> B : 10 min tipo avenida;
+}
+heuristica H(a, b) {
+    retornar 0;
+}
+regla SinEfecto {
+    para cada arista e de G {
+        si (e.tipo == calle) entonces {
+            e.peso := e.peso * 2;
+        }
+    }
+}
+buscar ruta r desde A hasta B en G usando H con SinEfecto;
+mostrar r;

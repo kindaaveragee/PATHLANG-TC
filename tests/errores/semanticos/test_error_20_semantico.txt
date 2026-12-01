@@ -1,0 +1,16 @@
+// Test: test_error_20_semantico
+// Característica: Error E10: Reasignación ilegal de la variable de control del bucle ('e := 5')
+// Regla gramatical: paraInstr, asignacion
+// Justificación: Garantiza la invariancia del iterador de arista impidiendo sobreescribirlo como escalar
+// Resultado esperado: [E10] Error SEMÁNTICO: La variable de iteración 'e' no puede ser reasignada (exit 1)
+
+grafo Lima {
+    nodo A (0, 0);
+    nodo B (1, 1);
+    arista A -> B : 10 min;
+}
+regla R {
+    para cada arista e de Lima {
+        e := 5;
+    }
+}

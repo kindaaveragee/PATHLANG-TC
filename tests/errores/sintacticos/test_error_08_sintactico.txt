@@ -1,0 +1,7 @@
+// Test: test_error_08_sintactico
+// Característica: Omisión de la cláusula 'usando <heuristica>' en sentencia 'buscar'
+// Regla gramatical: busqueda, USANDO
+// Justificación: Verifica que toda consulta de ruta declare obligatoriamente la heurística que guiará A*
+// Resultado esperado: [Error Sintáctico] mismatched input ';' expecting 'usando' (exit 1)
+
+buscar ruta r desde A hasta B en Lima;

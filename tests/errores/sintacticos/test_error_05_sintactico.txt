@@ -1,0 +1,7 @@
+// Test: test_error_05_sintactico
+// Característica: Falta de palabra clave 'entonces' tras la condición en sentencia 'si'
+// Regla gramatical: siInstr, ENTONCES
+// Justificación: Verifica la estructura sintáctica formal de bifurcaciones condicionales
+// Resultado esperado: [Error Sintáctico] missing 'entonces' at '{' (exit 1)
+
+regla R { si (a == b) { x := 1; } }

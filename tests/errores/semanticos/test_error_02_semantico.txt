@@ -1,0 +1,11 @@
+// Test: test_error_02_semantico
+// Característica: Error E3: Costo o peso negativo en declaración de arista
+// Regla gramatical: declArista, ValidacionPesos
+// Justificación: Garantiza la admisibilidad de A* prohibiendo aristas con costos menores a cero
+// Resultado esperado: [E3] Error SEMÁNTICO: El peso de la arista debe ser no negativo (exit 1)
+
+grafo Lima dirigido {
+    nodo A (0, 0);
+    nodo B (1, 1);
+    arista A -> B : -4 min; // <- error: peso negativo
+}

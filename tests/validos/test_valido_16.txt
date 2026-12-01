@@ -1,0 +1,16 @@
+// Test: test_valido_16
+// Característica: Caso borde: búsqueda con nodo origen idéntico al nodo destino
+// Regla gramatical: busqueda, mostrar
+// Justificación: Verifica que el algoritmo A* maneje trivialmente la búsqueda sin moverse del nodo inicial
+// Resultado esperado: Costo Total Acumulado = 0.00 min, Trayectoria: A
+
+grafo Circuito {
+    nodo A (0, 0);
+    nodo B (1, 1);
+    arista A -> B : 10 min;
+}
+heuristica H(a, b) {
+    retornar 0;
+}
+buscar ruta r desde A hasta A en Circuito usando H;
+mostrar r;

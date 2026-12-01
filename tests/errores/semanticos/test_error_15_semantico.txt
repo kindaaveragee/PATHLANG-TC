@@ -1,0 +1,16 @@
+// Test: test_error_15_semantico
+// Característica: Error E3: Asignación dinámica de peso negativo literal en regla de tráfico
+// Regla gramatical: asignacion, ValidacionPesos
+// Justificación: Detecta en tiempo de compilación reponderaciones literales negativas ('e.peso := -5')
+// Resultado esperado: [E3] Error SEMÁNTICO: Asignación de peso negativo inválida (exit 1)
+
+grafo Lima {
+    nodo A (0, 0);
+    nodo B (1, 1);
+    arista A -> B : 10 min;
+}
+regla R {
+    para cada arista e de Lima {
+        e.peso := -5;
+    }
+}

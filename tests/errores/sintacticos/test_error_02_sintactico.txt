@@ -1,0 +1,8 @@
+// Test: test_error_02_sintactico
+// Característica: Falta de llave de cierre '}' en bloque de grafo
+// Regla gramatical: declGrafo, LLAVE_C
+// Justificación: Comprueba que la ausencia de delimitadores de bloque detenga la compilación en Fase 2
+// Resultado esperado: [Error Sintáctico] missing '}' at '<EOF>' (exit 1)
+
+grafo Lima {
+    nodo A (0, 0);

@@ -1,0 +1,17 @@
+// Test: test_valido_20
+// Característica: Deduplicación de sentencia 'mostrar' repetida para la misma ruta
+// Regla gramatical: mostrar
+// Justificación: Valida que múltiples sentencias 'mostrar r;' emitan el reporte una sola vez (la repetición se ignora)
+// Resultado esperado: Impresión única del reporte de r; el mostrar repetido se ignora
+
+grafo Simple {
+    nodo A (0, 0);
+    nodo B (1, 1);
+    arista A -> B : 8 min;
+}
+heuristica H(a, b) {
+    retornar abs(a.lat - b.lat);
+}
+buscar ruta r desde A hasta B en Simple usando H;
+mostrar r;
+mostrar r;

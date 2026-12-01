@@ -1,0 +1,14 @@
+// Test: test_error_10_semantico
+// Característica: Error E10: Uso de identificador en categoría semántica incorrecta
+// Regla gramatical: busqueda, ControlCategorias
+// Justificación: Impide que una heurística sea pasada en el lugar reservado para el nombre de un grafo
+// Resultado esperado: [E10] Error SEMÁNTICO: 'H' es de categoría 'heuristica', se esperaba 'grafo' (exit 1)
+
+grafo Red dirigido {
+    nodo A (0, 0);
+    nodo B (1, 1);
+    arista A -> B : 5 min;
+}
+
+// Se intenta usar un nodo ('A') donde se requeria una heuristica
+buscar ruta R1 desde A hasta B en Red usando A;

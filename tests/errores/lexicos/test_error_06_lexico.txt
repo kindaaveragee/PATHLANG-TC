@@ -1,0 +1,14 @@
+// Test: test_error_06_lexico
+// Característica: Carácter de porcentaje '%' no admitido en expresiones
+// Regla gramatical: Lexer / Operadores aritméticos
+// Justificación: Comprueba que operaciones no soportadas (módulo %) sean detenidas en la fase léxica
+// Resultado esperado: [Error Léxico] token recognition error at: '%' (exit 1)
+
+grafo Lima {
+    nodo A (0, 0);
+    nodo B (1, 1);
+    arista A -> B : 10 min;
+}
+regla R {
+    x := 10 % 2;
+}

@@ -1,0 +1,7 @@
+// Test: test_error_10_sintactico
+// Característica: Tipo de iterador inválido 'para cada ruta' (solo 'arista' o 'nodo')
+// Regla gramatical: paraInstr
+// Justificación: Comprueba que el bucle de reglas solo permita iterar sobre aristas o nodos de la red
+// Resultado esperado: [Error Sintáctico] mismatched input 'ruta' expecting {'arista', 'nodo'} (exit 1)
+
+regla R { para cada ruta r de Lima { } }

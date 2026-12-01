@@ -1,0 +1,7 @@
+// Test: test_error_07_sintactico
+// Característica: Sentencia 'sino' huérfana sin cláusula 'si' previa
+// Regla gramatical: instruccion, sinoOpt
+// Justificación: Garantiza que la rama alternativa 'sino' no pueda existir de manera aislada
+// Resultado esperado: [Error Sintáctico] mismatched input 'sino' (exit 1)
+
+regla R { sino { x := 1; } }
